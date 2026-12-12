@@ -5,7 +5,6 @@
 import { Image } from 'astro:assets';
 import hero from '../assets/photos/hero-image.webp';
 import site from '../data/site.json' with { type: 'json' };
-import Castle from './Castle.astro';
 import Sky from './Sky.astro';
 ---
 
@@ -21,10 +20,8 @@ import Sky from './Sky.astro';
     </div>
   </div>
 
-  <div class="scene">
-    <Castle />
-    <div class="window">
-      <Image
+  <div class="window">
+    <Image
       src={hero}
       width={600}
       height={630}
@@ -34,8 +31,7 @@ import Sky from './Sky.astro';
       position="center"
       priority
       alt="Performer in a sparkling pale-blue gown with a long blonde braid, posing in a sunlit garden"
-      />
-    </div>
+    />
   </div>
 </section>
 
@@ -90,10 +86,10 @@ import Sky from './Sky.astro';
 
 <style>
   /* Text and photo form one group, centered on the page as a whole: equal
-     space to their left and right. The gap leaves room for the castle. */
+     space to their left and right. */
   .hero {
     --edge: max(1.5rem, calc((100vw - 78rem) / 2));
-    --gap: clamp(48px, 6.5vw, 104px);
+    --gap: clamp(40px, 5vw, 72px);
 
     position: relative;
     display: grid;
@@ -177,18 +173,12 @@ import Sky from './Sky.astro';
     animation: rise 1s 0.7s ease-out both;
   }
 
-  /* The scene holds the frame and the castle drawn behind it, level with
-     the text. Its width comes from the height left after the header and
-     padding (the frame is a 20:21 photo plus 22px of border), so the photo
-     always fits. The castle's spires may rise behind the frosted header. */
-  .scene {
-    position: relative;
-    isolation: isolate;
+  /* The frame sits level with the text. Its width comes from the height
+     left after the header and padding (a 20:21 photo plus 22px of border),
+     so the photo always fits. */
+  .window {
     justify-self: center;
     width: min(40rem, calc(100vw - 2 * var(--edge) - var(--gap) - 25rem), calc((100svh - var(--nav-h) - 64px - 22px) / 1.05 + 22px));
-  }
-
-  .window {
     padding: 10px;
     background: rgb(255 250 253 / 0.55);
     border: 1px solid rgb(212 175 106 / 0.55);
@@ -271,7 +261,7 @@ import Sky from './Sky.astro';
       white-space: nowrap;
     }
 
-    .scene {
+    .window {
       width: min(76vw, 24rem, calc((100svh - var(--nav-h) - var(--text)) / 1.05 + 22px));
     }
   }

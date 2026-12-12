@@ -62,11 +62,8 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
 - Section order (December 12, 2026), mirrored in the header and footer links: Hero, About (who we are),
   Services (what we bring), Gallery (see it), Packages (choose), Contact (book). Pricing sits right before the
   form. About, Gallery, and Contact are on the blush tint; Services and Packages on white.
-- Hero: behind the photo, `Castle.astro` draws a fairy-tale castle in thin plum lines at low opacity, with the
-  arch as its gate. One system: every tower stands on the ground or rises from behind the arch, has a parapet
-  band and a cone roof 1.2 times as tall as wide, and flies a pennant, all in one wind; the ground line fades
-  at both ends. The photo keeps its full size, level with the text; the spires may rise behind the frosted
-  header and hide on phones. Earlier versions (heart windows, then mismatched turrets) read as unprofessional.
+- Castle: a line-drawn castle behind the hero photo was tried and dropped for now (December 12, 2026). It is in
+  commit `d9cb589` (`src/components/Castle.astro` and the `.scene` wrapper in `Hero.astro`) if wanted again.
 - Header: frosted glass, 80% white with a 12px backdrop blur, as on the original site.
 - Footer: Instagram and Facebook use the site's line icons; Yelp and Google use their real marks (Simple Icons,
   CC0) in `src/assets/icons/`, one color. Content sits evenly between the footer's top and bottom.
