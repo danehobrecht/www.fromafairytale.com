@@ -44,7 +44,8 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
   html-validate clean).
 - The hero fits the window, measured in WebKit and Chromium at 16 sizes from 320 by 600 to 2560 by 1340.
 - Keyboard walk: 37 stops on desktop, 33 on phone, every one with a visible ring.
-- Live site is still the old single `index.html` on GitHub Pages.
+- Live site is still the old single `index.html` on GitHub Pages until the nameservers move (see Moving to
+  Cloudflare).
 
 ## Settled decisions
 
@@ -83,27 +84,31 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
 
 ## Moving to Cloudflare
 
-Do these in order. The live site and email keep working throughout.
+State on December 12, 2026. Done, in the account that also holds www.unibarandgrill.com:
 
-1. Cloudflare dashboard, Add a site, `fromafairytale.com`, Free plan. Cloudflare copies the current DNS.
-   Check these four mail records came across exactly, each set to DNS only (grey cloud):
-   - MX `@` to `mx01.mail.icloud.com` and `mx02.mail.icloud.com`
-   - TXT `@` `v=spf1 include:icloud.com ~all`
-   - TXT `@` `apple-domain=rmGEHyA4ruTeEH78`
-   - CNAME `sig1._domainkey` to `sig1.dkim.fromafairytale.com.at.icloudmailadmin.com`
-2. Workers and Pages, Create, Pages, Connect to Git, this repo. Production branch `main`, build command
-   `npm run build`, output folder `dist`. The build reads the Node version from `.node-version`.
-   Pushes to `dev` become `noindex` previews.
-3. In the Pages project, Custom domains: add `www.fromafairytale.com`. This replaces the GitHub Pages
-   `www` CNAME and the four `185.199.x.153` A records, which can then be deleted.
-4. Rules, Redirect Rules, Single Redirect: `fromafairytale.com/*` to `https://www.fromafairytale.com/${1}`,
-   301. The bare domain needs a proxied record for the rule to catch it (for example AAAA `@` `100::`).
-5. At the registrar (Squarespace, which took over Google Domains), replace the four `googledomains.com`
-   nameservers with Cloudflare's two. Then turn on DNSSEC in Cloudflare and add its DS record at the registrar.
-6. Once `www.fromafairytale.com` is served by Cloudflare: GitHub repo Settings, Pages, turn it off. Only then
-   merge `dev` into the live branch (`make deploy`). If GitHub Pages were still on, it would serve the repo
-   root, which no longer has an `index.html`.
-7. Search Console: add the domain property, verify with the TXT record it gives, request indexing.
+- Zone `fromafairytale.com` (Free plan), pending until the nameservers change. Records: the iCloud mail set,
+  DNS only (MX `mx01`/`mx02.mail.icloud.com` priority 0, TXT `apple-domain=rmGEHyA4ruTeEH78`, TXT
+  `v=spf1 include:icloud.com ~all`, CNAME `sig1._domainkey` to
+  `sig1.dkim.fromafairytale.com.at.icloudmailadmin.com`), plus proxied CNAMEs for `@` and `www` to
+  `fromafairytale.pages.dev`. SSL mode Full, as on unibarandgrill.
+- Pages project `fromafairytale`, Git-connected to this repo: build `npm run build`, output `dist`, Node from
+  `.node-version`. `main` deploys production (https://fromafairytale.pages.dev); other branches deploy previews
+  (`dev` at https://dev.fromafairytale.pages.dev). Custom domains `www.fromafairytale.com` and
+  `fromafairytale.com` attached.
+- Redirect rule (Single Redirect): host `fromafairytale.com` to `https://www.fromafairytale.com` plus the path,
+  301, query kept. `www` is canonical (`url` in `site.json`).
+- `main` now holds the Astro site. So the old site keeps serving until the switch, GitHub Pages was pointed at a
+  frozen branch `github-pages` (the last static commit, `de73d08`).
+- The registry has no DS record, so changing nameservers cannot break DNSSEC.
+
+Left to do, in order:
+
+1. At Squarespace (the registrar, which took over Google Domains): replace the four `googledomains.com`
+   nameservers with `hunts.ns.cloudflare.com` and `pola.ns.cloudflare.com`. Only the owner can do this.
+2. Wait for the zone to show Active (minutes to a few hours). Check: `dig +short NS fromafairytale.com` and
+   `curl -sI https://www.fromafairytale.com` (server `cloudflare`, not `GitHub.com`).
+3. Then: turn off GitHub Pages and delete the `github-pages` branch; turn on DNSSEC in Cloudflare and add its DS
+   record at Squarespace; add the domain to Search Console and request indexing.
 
 ## Email
 
