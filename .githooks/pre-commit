@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs every check before a commit; any failure stops the commit.
+# npm install turns this on (see "prepare" in package.json).
+exec make audit

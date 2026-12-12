@@ -1,0 +1,109 @@
+---
+import site from '../data/site.json' with { type: 'json' };
+---
+
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="section-head">
+    <span class="section-tag">What we offer</span>
+    <h2 class="section-title" id="services-title">A World of Wonder</h2>
+    <p class="section-lead">
+      Everything your character brings to the party. Mix and match, or let a package do the planning for you.
+    </p>
+  </div>
+  <ul class="grid">
+    {
+      site.services.map((service) => (
+        <li class="service">
+          <span class="emoji" aria-hidden="true">{service.emoji}</span>
+          <h3>{service.name}</h3>
+          <p>{service.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 70rem;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  /* White cards on the blush canvas; a thin gold line marks the top of
+     each service. */
+  .service {
+    position: relative;
+    padding: 30px 28px 28px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid rgb(201 137 154 / 0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgb(155 79 111 / 0.08);
+  }
+
+  .service::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    content: '';
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+  }
+
+  .emoji {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+
+  .service h3 {
+    margin-bottom: 6px;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--plum);
+  }
+
+  .service p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: 32px 1fr;
+      column-gap: 18px;
+      padding: 24px 22px 22px;
+    }
+
+    .emoji {
+      grid-row: span 2;
+      margin: 2px 0 0;
+      font-size: 1.6rem;
+    }
+
+    .service h3 {
+      margin-bottom: 4px;
+      font-size: 1.35rem;
+    }
+  }
+</style>

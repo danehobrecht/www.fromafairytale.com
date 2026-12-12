@@ -1,0 +1,167 @@
+{
+  "name": "From A Fairy Tale",
+  "url": "https://www.fromafairytale.com",
+  "title": "From A Fairy Tale | Character Party Entertainment",
+  "description": "Princess and character party entertainment in Orange County, CA. Character visits, face painting, coronation ceremonies, and personalized video messages for birthdays and special events.",
+  "slogan": "Making your parties From A Fairy Tale",
+  "email": "hello@fromafairytale.com",
+  "timeZone": "America/Los_Angeles",
+  "themeColor": "#fffafd",
+  "founder": {
+    "name": "Kristin Hobrecht",
+    "familyName": "Hobrecht"
+  },
+  "region": "Orange County",
+  "area": "Orange County, California",
+  "areaShort": "Orange County, CA",
+  "address": {
+    "locality": "Laguna Beach",
+    "region": "CA",
+    "country": "US"
+  },
+  "availability": "Weekends and select weekdays. Popular dates book up early.",
+  "social": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/fromafairytaleofficial/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/fromafairytale"
+    },
+    {
+      "name": "Yelp",
+      "url": "https://www.yelp.com/biz/from-a-fairy-tale-laguna-beach"
+    },
+    {
+      "name": "Google",
+      "url": "https://www.google.com/search?kgmid=/g/11zdhm5pbc"
+    }
+  ],
+  "facebookAppId": "966242223397117",
+  "form": {
+    "action": "https://api.web3forms.com/submit",
+    "accessKey": "ab09f611-9b2c-4815-a9d4-5b6708ec13b9",
+    "subject": "New party booking inquiry from fromafairytale.com",
+    "privacyUrl": "https://web3forms.com/privacy"
+  },
+  "legal": "From A Fairy Tale does not represent any trademarked or copyrighted characters. We portray storybook characters with specialty costumes and wigs. We are not affiliated with the Walt Disney Company.",
+  "packages": [
+    {
+      "id": "cameo",
+      "name": "The Cameo",
+      "price": 49,
+      "unit": "video",
+      "badge": "Digital",
+      "summary": "A personalized video message, with a song, from your child's favorite character.",
+      "description": "Can't make it in person? Your character sends a personalized video, with a song, straight to your little one.",
+      "features": ["Personalized video message", "Happy birthday song", "Delivered digitally in 3 to 5 business days"],
+      "addon": {
+        "label": "Next-day delivery",
+        "price": 10
+      },
+      "cta": "Request a cameo"
+    },
+    {
+      "id": "storybook",
+      "name": "The Storybook",
+      "price": 149,
+      "unit": "event",
+      "badge": "Starter",
+      "summary": "A 60-minute character visit. Suited to small gatherings and first birthdays.",
+      "description": "Perfect for intimate gatherings and first birthday celebrations.",
+      "duration": "60-minute",
+      "features": [
+        "Meet and greet with pictures",
+        "Storytelling and singing",
+        "Royal games",
+        "Happy birthday cake time"
+      ],
+      "addon": {
+        "label": "Add a coronation ceremony",
+        "price": 15
+      },
+      "cta": "Inquire now"
+    },
+    {
+      "id": "royal",
+      "name": "The Royal Ball",
+      "price": 249,
+      "unit": "event",
+      "badge": "Most popular",
+      "summary": "A 90-minute character visit with games, face painting, and time to linger.",
+      "description": "More time for games, face painting, and moments that don't feel rushed.",
+      "duration": "90-minute",
+      "features": [
+        "Meet and greet with pictures",
+        "Storytelling and singing",
+        "Royal games",
+        "Happy birthday cake time",
+        "Small face painting designs"
+      ],
+      "addon": {
+        "label": "Add a coronation ceremony",
+        "price": 15
+      },
+      "cta": "Inquire now"
+    },
+    {
+      "id": "enchanted",
+      "name": "The Enchanted Castle",
+      "price": 349,
+      "unit": "event",
+      "badge": "Premium",
+      "summary": "A two-hour character visit with face painting and a coronation ceremony included.",
+      "description": "Two full hours, with time for every guest and memories that last well beyond the day.",
+      "duration": "2-hour",
+      "features": [
+        "Meet and greet with pictures",
+        "Storytelling and singing",
+        "Royal games",
+        "Happy birthday cake time",
+        "Small face painting designs",
+        "Coronation ceremony included"
+      ],
+      "cta": "Inquire now"
+    }
+  ],
+  "services": [
+    {
+      "emoji": "✨",
+      "name": "Character appearances",
+      "text": "Your child's favorite character arrives in full costume for a meet and greet, pictures, storytelling, and singalongs."
+    },
+    {
+      "emoji": "🎨",
+      "name": "Face painting",
+      "text": "Delicate, child-safe designs, from tiaras and butterflies to each guest's own character look."
+    },
+    {
+      "emoji": "🧩",
+      "name": "Royal games",
+      "text": "Party games led by the character, tailored to your theme and the guest of honor's favorites."
+    },
+    {
+      "emoji": "👑",
+      "name": "Coronation ceremony",
+      "text": "Your child is crowned as royalty in a small ceremony, and keeps a royal decree to remember it by."
+    },
+    {
+      "emoji": "🎀",
+      "name": "Story time",
+      "text": "Beloved tales told with character voices and props, with the kids gathered close."
+    },
+    {
+      "emoji": "🌟",
+      "name": "Photo moments",
+      "text": "Unhurried time for pictures with the character, so you leave with photos worth framing."
+    }
+  ],
+  "promises": [
+    "Fully costumed, professionally trained character performers",
+    "Child-safe face paints and materials, always",
+    "Every visit shaped around your child's favorites and your party's theme",
+    "A growing roster of characters, with more on the way",
+    "Serving Orange County and the surrounding areas"
+  ]
+}

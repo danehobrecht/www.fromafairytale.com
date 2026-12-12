@@ -1,0 +1,83 @@
+---
+import site from '../data/site.json' with { type: 'json' };
+
+const year = new Date().getFullYear();
+const pages = ['Services', 'About', 'Packages', 'Gallery', 'Contact'];
+---
+
+<footer>
+  <p class="logo">{site.name}</p>
+  <ul>{pages.map((page) => <li><a href={`/#${page.toLowerCase()}`}>{page}</a></li>)}</ul>
+  <ul>{site.social.map((link) => <li><a href={link.url}>{link.name}</a></li>)}</ul>
+  <hr>
+  <p class="legal">{site.legal}</p>
+  <p>&copy; <span id="year" data-zone={site.timeZone}>{year}</span> {site.name}, {site.areaShort}. All rights reserved.</p>
+</footer>
+
+<script>
+  // The build writes its own year; this keeps it right after New Year's
+  // without a redeploy.
+  import { todayIso } from '../lib/local-date.js';
+
+  const year = document.getElementById('year');
+  year.textContent = todayIso(year.dataset.zone).slice(0, 4);
+</script>
+
+<style>
+  footer {
+    padding: 56px var(--gutter) 48px;
+    color: var(--pink-light);
+    text-align: center;
+    background: var(--plum);
+  }
+
+  .logo {
+    margin-bottom: 12px;
+    font-family: var(--font-script);
+    font-size: 2.3rem;
+    color: var(--gold-light);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    justify-content: center;
+    margin: 12px 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 0.9rem;
+    color: var(--teal-light);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  a:focus-visible {
+    outline-color: var(--gold-light);
+  }
+
+  hr {
+    width: 60px;
+    margin: 24px auto;
+    border: 0;
+    border-top: 1px solid rgb(212 175 106 / 0.5);
+  }
+
+  p:not(.logo) {
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .legal {
+    max-width: 34em;
+    margin: 0 auto 12px;
+  }
+</style>

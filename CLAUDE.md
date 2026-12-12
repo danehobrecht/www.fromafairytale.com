@@ -1,0 +1,5 @@
+- Use American English.
+- YAGNI+SOLID+DRY+KISS.
+- Never use em or en dashes.
+- Write code and documentation like Brian Kernighan: small, plain, obvious.
+- Change only what was asked, as little as possible, using what already exists.

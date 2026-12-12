@@ -1,0 +1,49 @@
+---
+import site from '../data/site.json' with { type: 'json' };
+import PackageCard from './PackageCard.astro';
+---
+
+<section id="packages" class="section" aria-labelledby="packages-title">
+  <div class="section-head">
+    <span class="section-tag">Packages and pricing</span>
+    <h2 class="section-title" id="packages-title">Choose Your Enchantment</h2>
+    <p class="section-lead">Every package is a starting point. We're happy to shape a visit around your family's plans.</p>
+  </div>
+  <div class="grid">{site.packages.map((pkg) => <PackageCard pkg={pkg} />)}</div>
+  <p class="note">
+    Planning something bigger, or need more than one character?{' '}
+    <a href="#contact" data-package="Custom">Ask about a custom visit</a>.
+  </p>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 24px;
+    max-width: 75rem;
+    margin: 0 auto;
+  }
+
+  .note {
+    max-width: 40rem;
+    margin: 16px auto 0;
+    color: var(--text-soft);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 47.5rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: 1fr;
+      max-width: 26.25rem;
+    }
+  }
+</style>

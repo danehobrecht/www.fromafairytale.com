@@ -1,0 +1,21 @@
+{
+  "name": "fromafairytale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "test": "node --test",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "astro": "7.5.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@lhci/cli": "0.17.0",
+    "html-validate": "11.28.0"
+  }
+}

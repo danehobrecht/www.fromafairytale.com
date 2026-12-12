@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photos/our-story.webp';
+import site from '../data/site.json' with { type: 'json' };
+---
+
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="frame">
+    <Image
+      src={photo}
+      width={560}
+      height={700}
+      widths={[420, 560, 840, 1120]}
+      sizes="(max-width: 960px) min(100vw, 420px), 45vw"
+      fit="cover"
+      alt="Performer in a teal mermaid-style gown with red hair, seated on the lawn beside a child in a lavender tutu at a pastel tea party"
+    />
+  </div>
+  <div class="text">
+    <span class="section-tag">Our story</span>
+    <h2 class="section-title" id="about-title">The Magic Behind the Crown</h2>
+    <p class="section-lead">
+      We believe every child deserves a moment of real wonder: the character is right there, the magic feels genuine, and
+      the memory stays long after the party ends.
+    </p>
+    <ul class="promises">{site.promises.map((promise) => <li>{promise}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 7vw, 5.5rem);
+    align-items: center;
+  }
+
+  /* Photo and text each sit in the middle of their half. */
+  .frame {
+    justify-self: center;
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .text {
+    justify-self: center;
+    max-width: 32rem;
+  }
+
+  .frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgb(107 69 96 / 0.16);
+  }
+
+  .section-lead {
+    margin-bottom: 28px;
+  }
+
+  .promises {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    color: var(--plum);
+  }
+
+  li::before {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--gold);
+    content: '✦';
+  }
+
+  @media (max-width: 960px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 26.25rem;
+      margin: 0 auto;
+    }
+  }
+</style>

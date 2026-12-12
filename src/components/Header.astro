@@ -1,0 +1,189 @@
+---
+// The fixed header. On phones the links move into a native popover menu,
+// which opens without JavaScript, closes on Escape or a click outside, and
+// returns focus to its button.
+import site from '../data/site.json' with { type: 'json' };
+
+const links = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#about', label: 'About' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#gallery', label: 'Gallery' },
+];
+---
+
+<header class="site-header">
+  <nav aria-label="Main">
+    <a class="logo" href="/">{site.name}</a>
+    <ul class="links">
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      <li><a class="button button-primary book" href="/#contact">Book now</a></li>
+    </ul>
+    <button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div id="menu" class="menu" popover>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a class="button button-primary" href="/#contact">Book now</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // A link in the menu scrolls the page, so close the menu behind it.
+  const menu = document.getElementById('menu');
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) menu.hidePopover();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    background: var(--white);
+    border-bottom: 1px solid rgb(201 137 154 / 0.25);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    padding: 0 max(1.5rem, calc((100% - 82.5rem) / 2));
+  }
+
+  .logo {
+    font-family: var(--font-script);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--plum);
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    list-style: none;
+  }
+
+  /* The serif matches the headings; a plain sans read too modern here. */
+  .links a,
+  .menu a {
+    font-family: var(--font-serif);
+  }
+
+  .links a:not(.button) {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--plum);
+    text-decoration: none;
+  }
+
+  .book {
+    padding: 7px 22px;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    box-shadow: none;
+  }
+
+  .menu-button {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    padding: 12px 10px;
+    margin-right: -10px;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .menu-button span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--plum);
+    border-radius: 2px;
+    transition:
+      transform 0.3s,
+      opacity 0.3s;
+  }
+
+  .menu-button:has(+ :popover-open) span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-button:has(+ :popover-open) span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-button:has(+ :popover-open) span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu {
+    inset: var(--nav-h) 0 auto;
+    width: 100%;
+    max-width: none;
+    padding: 8px 24px 28px;
+    margin: 0;
+    color: var(--plum);
+    background: var(--white);
+    border: 0;
+    border-bottom: 1px solid rgb(201 137 154 / 0.25);
+    box-shadow: 0 16px 30px rgb(107 69 96 / 0.08);
+  }
+
+  .menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .menu a:not(.button) {
+    padding: 8px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .menu .button {
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+
+  .links a:not(.button):hover {
+    color: var(--teal-ink);
+    text-decoration: underline;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-button span {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .site-header {
+      --nav-h: 4rem;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+    }
+
+    .links {
+      display: none;
+    }
+
+    .menu-button {
+      display: flex;
+    }
+  }
+</style>

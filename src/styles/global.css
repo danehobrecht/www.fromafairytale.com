@@ -1,0 +1,199 @@
+/* Tokens and the few rules every part of the page shares. Each component
+   keeps its own styles beside its markup. */
+
+:root {
+  /* Brand colors, sampled from the logo: a pink sphere with a plum script F. */
+  --pink: #f7c5d5;
+  --pink-light: #fde8f0;
+  --teal-light: #b8e8e8;
+  --rose: #c9899a;
+  --gold: #d4af6a;
+  --gold-light: #f0d898;
+  --white: #fffafd;
+  --plum: #6b4560;
+  --plum-dark: #3a2535;
+
+  /* Darker versions of the brand colors for text and buttons, each at
+     least 4.5:1 against the light backgrounds. */
+  --text-soft: #7a5570;
+  --teal-ink: #2a6e6f;
+  --rose-ink: #9b4f6f;
+  --line: rgb(155 79 111 / 0.18);
+
+  /* One rhythm: the same space above and below every section. */
+  /* Layout sizes are in rem, so the whole page scales with the root size
+     set for large screens below. */
+  --space-section: clamp(4.5rem, 8vw, 6.5rem);
+  --gutter: max(1.5rem, calc((100% - 75rem) / 2));
+  --nav-h: 4.5rem;
+
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', georgia, serif;
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  /* The same color as the header, so pulling past the top of the page
+     shows no seam. */
+  background: var(--white);
+}
+
+/* On large screens (a 5K display at default scaling is 2560 points wide)
+   everything grows in step, rather than floating in empty space. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2300px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--plum-dark);
+  background: var(--white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal-ink);
+  outline-offset: 3px;
+}
+
+/* One blush canvas under every section after the hero, taken from the
+   gallery: sections have no backgrounds of their own, so nothing bands. */
+main {
+  background: linear-gradient(170deg, #fdf3f7 0%, #fbeaf2 45%, #fdf1f6 100%);
+}
+
+.section {
+  padding: var(--space-section) var(--gutter);
+}
+
+.section-head {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+/* Text blocks are only as wide as their text, so selecting a heading
+   highlights the words and not the empty space beside them. */
+.section-tag,
+.section-title,
+.section-lead {
+  width: fit-content;
+}
+
+.section-head > * {
+  margin-inline: auto;
+}
+
+.section-tag {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rose-ink);
+}
+
+.section-title {
+  margin-bottom: 16px;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 4.4vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--plum);
+  text-wrap: balance;
+}
+
+.section-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.3rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--plum);
+  text-wrap: balance;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 1.5px solid var(--plum);
+  border-radius: 50px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.button-primary {
+  color: var(--white);
+  background: var(--plum);
+  box-shadow: 0 10px 30px rgb(107 69 96 / 0.22);
+}
+
+.button-primary:hover {
+  background: var(--plum-dark);
+}
+
+.button-secondary {
+  color: var(--plum);
+}
+
+.button-secondary:hover {
+  background: rgb(255 250 253 / 0.7);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Each component also stops its own animations under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}

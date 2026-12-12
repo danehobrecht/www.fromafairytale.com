@@ -1,0 +1,144 @@
+// Biome formats JS, CSS, and JSON, and lints them and .astro and .html files.
+// Every rule is on and every finding is an error, so a commit either passes
+// or it does not. Settings for single rules, including the few turned off
+// and why, are in the first override below: a group set to "error" here
+// cannot also list rules. See https://biomejs.dev/linter/ for each rule.
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  // Import order is CSS order in Astro, Vite, and most bundlers, so Biome
+  // must not sort imports.
+  "assist": { "actions": { "source": { "organizeImports": "off" } } },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // PRIMARY/ holds the client's material verbatim, so it is never edited.
+  // The email signature must use inline styles: mail apps drop <style>.
+  "files": { "includes": ["**", "!package-lock.json", "!PRIMARY", "!SECONDARY/signature.html"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "css": { "formatter": { "quoteStyle": "single" } },
+  // Lints whole .astro and .html files. Formatting them stays off: the HTML
+  // formatter is experimental and does not give the same result twice.
+  "html": { "experimentalFullSupportEnabled": true },
+  "linter": {
+    "rules": {
+      "a11y": "error",
+      "complexity": "error",
+      "correctness": "error",
+      "performance": "error",
+      "security": "error",
+      "style": "error",
+      "suspicious": "error"
+    },
+    // Rules for frameworks this site does not use are off. On a site that
+    // uses one, set its domain to "all".
+    "domains": {
+      "astro": "all",
+      "project": "all",
+      "drizzle": "none",
+      "next": "none",
+      "playwright": "none",
+      "qwik": "none",
+      "react": "none",
+      "reactNative": "none",
+      "solid": "none",
+      "svelte": "none",
+      "tailwind": "none",
+      "tanstackQuery": "none",
+      "test": "none",
+      "turborepo": "none",
+      "types": "none",
+      "vue": "none"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 15 } },
+            "noExcessiveLinesPerFunction": { "level": "error", "options": { "maxLines": 50 } },
+            "noExcessiveSelectorClasses": { "level": "error", "options": { "maxClasses": 3 } },
+            "useMaxParams": { "level": "error", "options": { "max": 4 } }
+          },
+          "suspicious": {
+            // Newly available features are fine: they work in every current
+            // browser. user-select is listed with its -webkit- copy for Safari.
+            "useBaseline": {
+              "level": "error",
+              "options": { "available": "newly", "allowProperties": ["user-select"] }
+            },
+            // Biome reads .astro front matter as TypeScript and asks for a
+            // type on "const list = []". Plain JS has nowhere to put one.
+            "noEvolvingTypes": "off"
+          },
+          // Nursery rules are new, so none is on unless named here.
+          "nursery": {
+            "noExcessiveNestedBlocks": { "level": "error", "options": { "max": 4 } },
+            "noExcessiveSelectorComplexity": { "level": "error", "options": { "maxIds": 1 } }
+          },
+          "style": {
+            // "make lines" limits file length for every file type, not only JS.
+            "noExcessiveLinesPerFile": "off",
+            // Object keys may also match names from outside, such as the
+            // browser's key names (ArrowLeft) or a JSON file's fields.
+            "useNamingConvention": {
+              "level": "error",
+              "options": {
+                "conventions": [
+                  {
+                    "selector": { "kind": "objectLiteralProperty" },
+                    "formats": ["camelCase", "PascalCase", "CONSTANT_CASE", "snake_case"]
+                  }
+                ]
+              }
+            },
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": { "filenameCases": ["kebab-case", "PascalCase"] }
+            },
+            // These ban plain, common idioms. Code is easier to read with them.
+            "noContinue": "off",
+            "noHexColors": "off",
+            "noIncrementDecrement": "off",
+            "noMagicNumbers": "off",
+            "noTernary": "off",
+            "useBlockStatements": "off",
+            "useExportsLast": "off",
+            // getElementById is the plain way to find an element by id.
+            "useDomQuerySelector": "off",
+            // These are JSX rules. In HTML, a bare boolean attribute and text
+            // between tags are normal.
+            "noImplicitBoolean": "off",
+            "noJsxLiterals": "off"
+          }
+        }
+      }
+    },
+    {
+      // node:test names its function test(), not it().
+      "includes": ["test/**"],
+      "linter": {
+        "domains": { "test": "recommended" },
+        "rules": { "style": { "useConsistentTestIt": { "level": "error", "options": { "function": "test" } } } }
+      }
+    },
+    {
+      // html-validate checks accessibility in the built HTML, whatever made it,
+      // so Biome checks it only in JavaScript.
+      "includes": ["**/*.astro", "**/*.html", "**/*.svg"],
+      "linter": { "rules": { "a11y": "off" } }
+    },
+    {
+      // Build scripts, tests, and config files run in Node, print to the
+      // terminal, and some tools require a default export.
+      "includes": ["scripts/**", "test/**", "*.config.*", ".htmlvalidate.*"],
+      "linter": {
+        "rules": {
+          "correctness": { "noNodejsModules": "off" },
+          "style": { "noDefaultExport": "off" },
+          "suspicious": { "noConsole": "off" }
+        }
+      }
+    }
+  ]
+}

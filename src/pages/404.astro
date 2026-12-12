@@ -1,0 +1,40 @@
+---
+import site from '../data/site.json' with { type: 'json' };
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`Page not found | ${site.name}`}>
+  <section class="lost">
+    <p class="number" aria-hidden="true">404</p>
+    <h1>This page seems to have wandered off into the woods.</h1>
+    <a class="button button-primary" href="/">Back to home</a>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    min-height: 80svh;
+    padding: calc(var(--nav-h) + 48px) var(--gutter) var(--space-section);
+    text-align: center;
+    background: linear-gradient(160deg, var(--pink-light) 0%, var(--pink) 50%, #c5e8e8 100%);
+  }
+
+  .number {
+    font-family: var(--font-script);
+    font-size: clamp(6rem, 18vw, 9rem);
+    line-height: 1;
+    color: var(--plum);
+  }
+
+  h1 {
+    margin: 8px 0 36px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--plum);
+  }
+</style>

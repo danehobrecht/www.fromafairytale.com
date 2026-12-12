@@ -1,2 +1,9 @@
+# Dependencies, build output, and tool caches.
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+
+# Local git bundles and macOS folder files.
 *.bundle
 .DS_Store
