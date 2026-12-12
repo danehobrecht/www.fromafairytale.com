@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import hero from '../assets/photos/hero-image.webp';
 import site from '../data/site.json' with { type: 'json' };
+import Castle from './Castle.astro';
 import Sky from './Sky.astro';
 ---
 
@@ -13,28 +14,28 @@ import Sky from './Sky.astro';
   <div class="text">
     <p class="kicker">Let's make your event feel like it's…</p>
     <h1>From A<br>Fairy Tale</h1>
-    <p class="lede">
-      Princess and character visits for birthdays and special events across {site.region}, with storytelling, songs,
-      face painting, and a coronation for the guest of honor.
-    </p>
+    <p class="lede">Princess and character visits for birthdays and special events across {site.region}.</p>
     <div class="actions">
       <a class="button button-primary" href="#packages">View packages</a>
       <a class="button button-secondary" href="#contact">Check your date</a>
     </div>
   </div>
 
-  <div class="window">
-    <Image
+  <div class="scene">
+    <Castle />
+    <div class="window">
+      <Image
       src={hero}
       width={600}
-      height={660}
+      height={630}
       widths={[400, 600, 900, 1200]}
-      sizes="(max-width: 900px) min(70vw, 352px), min(48vw, 760px)"
+      sizes="(max-width: 900px) min(76vw, 384px), min(50vw, 640px)"
       fit="cover"
       position="center"
       priority
       alt="Performer in a sparkling pale-blue gown with a long blonde braid, posing in a sunlit garden"
-    />
+      />
+    </div>
   </div>
 </section>
 
@@ -88,19 +89,24 @@ import Sky from './Sky.astro';
 </style>
 
 <style>
+  /* Text and photo form one group, centered on the page as a whole: equal
+     space to their left and right. The gap leaves room for the castle. */
   .hero {
+    --edge: max(1.5rem, calc((100vw - 78rem) / 2));
+    --gap: clamp(48px, 6.5vw, 104px);
+
     position: relative;
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 56px;
+    grid-template-columns: auto auto;
+    gap: var(--gap);
     align-items: center;
+    justify-content: center;
     min-height: 100svh;
-    padding: calc(var(--nav-h) + 32px) var(--gutter) 48px;
+    padding: calc(var(--nav-h) + 28px) var(--edge) 36px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 72% 50%, #fff5f8 0, rgb(247 197 213 / 0.55) 30%, transparent 62%),
-      radial-gradient(circle at 8% 100%, rgb(240 160 190 / 0.35), transparent 45%),
-      linear-gradient(160deg, var(--pink-light) 0%, var(--pink) 55%, #e6c3d6 100%);
+      radial-gradient(circle at 72% 50%, #fff 0, rgb(255 255 255 / 0.6) 25%, transparent 60%),
+      linear-gradient(160deg, #fff6f9 0%, var(--pink-light) 50%, #fbdce7 100%);
   }
 
   .text,
@@ -108,14 +114,15 @@ import Sky from './Sky.astro';
     position: relative;
   }
 
-  /* The text leans toward the photo rather than the window edge. */
   .text {
-    justify-self: end;
-    max-width: 26rem;
+    justify-self: center;
+    max-width: 25rem;
+    text-align: center;
   }
 
   .text > * {
     width: fit-content;
+    margin-inline: auto;
   }
 
   .actions .button {
@@ -135,20 +142,29 @@ import Sky from './Sky.astro';
   }
 
   h1 {
-    margin-bottom: 22px;
+    margin-bottom: calc(22px - 0.15em);
     font-family: var(--font-script);
     font-size: clamp(3.25rem, 5.4vw, 5.5rem);
     font-weight: 400;
     line-height: 1.12;
     color: var(--plum);
+    /* The script's swashes reach past its box, and a moving layer is cut to
+       its box, so padding (taken back by the margin) gives them room. */
+    padding: 0.15em 0.25em;
+    margin-top: -0.15em;
+    /* Great Vibes has one weight and faux bold blurs its joins. A stroke in
+       the text color thickens every line evenly instead. */
+    -webkit-text-stroke: 0.025em currentColor;
     animation: rise 1.1s 0.3s ease-out both;
   }
 
   .lede {
-    max-width: 28em;
-    margin-bottom: 30px;
-    font-size: 0.98rem;
-    line-height: 1.7;
+    max-width: 22em;
+    margin-bottom: 32px;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
     color: var(--plum);
     animation: rise 1s 0.5s ease-out both;
   }
@@ -157,14 +173,22 @@ import Sky from './Sky.astro';
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
+    justify-content: center;
     animation: rise 1s 0.7s ease-out both;
   }
 
-  /* The frame takes the height left after the header and padding (its
-     image is 10:11, plus 22px of frame), so the whole hero always fits. */
-  .window {
+  /* The scene holds the frame and the castle drawn behind it, level with
+     the text. Its width comes from the height left after the header and
+     padding (the frame is a 20:21 photo plus 22px of border), so the photo
+     always fits. The castle's spires may rise behind the frosted header. */
+  .scene {
+    position: relative;
+    isolation: isolate;
     justify-self: center;
-    width: min(100%, calc((100svh - var(--nav-h) - 80px - 22px) / 1.1 + 22px));
+    width: min(40rem, calc(100vw - 2 * var(--edge) - var(--gap) - 25rem), calc((100svh - var(--nav-h) - 64px - 22px) / 1.05 + 22px));
+  }
+
+  .window {
     padding: 10px;
     background: rgb(255 250 253 / 0.55);
     border: 1px solid rgb(212 175 106 / 0.55);
@@ -175,7 +199,7 @@ import Sky from './Sky.astro';
 
   .window img {
     width: 100%;
-    aspect-ratio: 10 / 11;
+    aspect-ratio: 20 / 21;
     object-fit: cover;
     border-radius: 999px 999px 20px 20px;
   }
@@ -207,7 +231,7 @@ import Sky from './Sky.astro';
      the text leaves: --text is the text block plus padding and gap. */
   @media (max-width: 900px) {
     .hero {
-      --text: 28.75rem;
+      --text: 24rem;
 
       grid-template-columns: 1fr;
       gap: 24px;
@@ -218,7 +242,7 @@ import Sky from './Sky.astro';
     }
 
     h1 {
-      margin-bottom: 16px;
+      margin-bottom: calc(16px - 0.15em);
     }
 
     .text {
@@ -231,8 +255,8 @@ import Sky from './Sky.astro';
 
     .lede {
       margin: 0 auto 22px;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 1.15rem;
+      line-height: 1.45;
     }
 
     .actions {
@@ -247,8 +271,8 @@ import Sky from './Sky.astro';
       white-space: nowrap;
     }
 
-    .window {
-      width: min(70vw, 22rem, calc((100svh - var(--nav-h) - var(--text)) / 1.1 + 22px));
+    .scene {
+      width: min(76vw, 24rem, calc((100svh - var(--nav-h) - var(--text)) / 1.05 + 22px));
     }
   }
 
@@ -262,7 +286,7 @@ import Sky from './Sky.astro';
   /* Short phones: the lede gives way, so the frame keeps a useful size. */
   @media (max-width: 900px) and (max-height: 700px) {
     .hero {
-      --text: 21.25rem;
+      --text: 20.25rem;
     }
 
     .lede {

@@ -127,32 +127,32 @@
   ],
   "services": [
     {
-      "emoji": "✨",
+      "icon": "wand",
       "name": "Character appearances",
       "text": "Your child's favorite character arrives in full costume for a meet and greet, pictures, storytelling, and singalongs."
     },
     {
-      "emoji": "🎨",
+      "icon": "brush",
       "name": "Face painting",
       "text": "Delicate, child-safe designs, from tiaras and butterflies to each guest's own character look."
     },
     {
-      "emoji": "🧩",
+      "icon": "dice",
       "name": "Royal games",
       "text": "Party games led by the character, tailored to your theme and the guest of honor's favorites."
     },
     {
-      "emoji": "👑",
+      "icon": "crown",
       "name": "Coronation ceremony",
       "text": "Your child is crowned as royalty in a small ceremony, and keeps a royal decree to remember it by."
     },
     {
-      "emoji": "🎀",
+      "icon": "book",
       "name": "Story time",
       "text": "Beloved tales told with character voices and props, with the kids gathered close."
     },
     {
-      "emoji": "🌟",
+      "icon": "camera",
       "name": "Photo moments",
       "text": "Unhurried time for pictures with the character, so you leave with photos worth framing."
     }

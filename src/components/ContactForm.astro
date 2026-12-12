@@ -16,11 +16,11 @@ const options = [...site.packages.map((pkg) => `${pkg.name} ($${pkg.price})`), '
     <input type="hidden" name="subject" value={site.form.subject}>
     <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
     <div class="row">
-      <label>Your name <span aria-hidden="true">*</span><input type="text" name="name" autocomplete="name" required></label>
-      <label>Email <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+      <label>Your name <span aria-hidden="true">*</span><input type="text" name="name" autocomplete="name" placeholder="Princess Aurora" required></label>
+      <label>Email <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" placeholder="aurora@example.com" required></label>
     </div>
     <div class="row">
-      <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="(555) 010-1959"></label>
       <label>Event date<input id="event-date" type="date" name="eventDate"></label>
     </div>
     <div class="row">
@@ -31,14 +31,14 @@ const options = [...site.packages.map((pkg) => `${pkg.name} ($${pkg.price})`), '
           {options.map((option) => <option>{option}</option>)}
         </select>
       </label>
-      <label>Event city<input type="text" name="eventCity" autocomplete="address-level2" placeholder="For example, Irvine"></label>
+      <label>Event city<input type="text" name="eventCity" autocomplete="address-level2" placeholder="Arendelle"></label>
     </div>
     <label
       >About your event <span aria-hidden="true">*</span>
       <textarea
         name="message"
         rows="5"
-        placeholder="Who's the guest of honor, which character would they love, and roughly how many kids?"
+        placeholder="Our little mermaid turns six! She'd adore Ariel. About 15 kids, plus one very excited crab."
         required></textarea>
     </label>
     <noscript>
@@ -68,7 +68,7 @@ const options = [...site.packages.map((pkg) => `${pkg.name} ($${pkg.price})`), '
 <style>
   .card {
     padding: clamp(28px, 4vw, 44px);
-    background: linear-gradient(145deg, var(--pink-light), #fff9fb);
+    background: #fff;
     border: 1px solid rgb(201 137 154 / 0.22);
     border-radius: 24px;
   }

@@ -40,10 +40,26 @@ import PackageCard from './PackageCard.astro';
     }
   }
 
+  /* On phones the packages sit side by side in a row that swipes, with the
+     next card peeking in, instead of four screens of stacked cards. */
   @media (max-width: 620px) {
     .grid {
-      grid-template-columns: 1fr;
-      max-width: 26.25rem;
+      grid-template-rows: repeat(7, auto);
+      grid-template-columns: none;
+      grid-auto-columns: 84%;
+      grid-auto-flow: column;
+      gap: 0 14px;
+      max-width: none;
+      padding: 4px var(--gutter);
+      margin: 0 calc(-1 * var(--gutter));
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .grid > :global(*) {
+      scroll-snap-align: start;
     }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import site from '../data/site.json' with { type: 'json' };
 ---
 
@@ -14,7 +15,7 @@ import site from '../data/site.json' with { type: 'json' };
     {
       site.services.map((service) => (
         <li class="service">
-          <span class="emoji" aria-hidden="true">{service.emoji}</span>
+          <Icon name={service.icon} />
           <h3>{service.name}</h3>
           <p>{service.text}</p>
         </li>
@@ -33,31 +34,33 @@ import site from '../data/site.json' with { type: 'json' };
     list-style: none;
   }
 
-  /* White cards on the blush canvas; a thin gold line marks the top of
-     each service. */
   .service {
     position: relative;
     padding: 30px 28px 28px;
     overflow: hidden;
-    background: var(--white);
+    background: #fff;
     border: 1px solid rgb(201 137 154 / 0.18);
     border-radius: 18px;
     box-shadow: 0 14px 36px rgb(155 79 111 / 0.08);
   }
 
+  /* On hover a plum line draws across the top of the card from its middle. */
   .service::before {
     position: absolute;
     inset: 0 0 auto;
-    height: 3px;
+    height: 2px;
     content: '';
-    background: linear-gradient(90deg, var(--rose), var(--gold));
+    background: var(--plum);
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .emoji {
-    display: block;
-    margin-bottom: 14px;
-    font-size: 1.9rem;
-    line-height: 1;
+  .service:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service :global(.icon) {
+    margin-bottom: 16px;
   }
 
   .service h3 {
@@ -75,16 +78,29 @@ import site from '../data/site.json' with { type: 'json' };
     color: var(--text-soft);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .service::before {
+      transition: none;
+    }
+  }
+
   @media (max-width: 960px) {
     .grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
+  /* On phones the six services share one card, divided by hairlines,
+     rather than six stacked boxes. */
   @media (max-width: 620px) {
     .grid {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgb(201 137 154 / 0.18);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgb(155 79 111 / 0.08);
     }
 
     .service {
@@ -92,13 +108,22 @@ import site from '../data/site.json' with { type: 'json' };
       grid-template-rows: auto 1fr;
       grid-template-columns: 32px 1fr;
       column-gap: 18px;
-      padding: 24px 22px 22px;
+      padding: 22px 20px;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
-    .emoji {
+    .service + .service {
+      border-top: 1px solid var(--line);
+    }
+
+    .service :global(.icon) {
       grid-row: span 2;
+      width: 30px;
+      height: 30px;
       margin: 2px 0 0;
-      font-size: 1.6rem;
     }
 
     .service h3 {

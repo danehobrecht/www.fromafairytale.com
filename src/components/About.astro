@@ -4,7 +4,11 @@ import photo from '../assets/photos/our-story.webp';
 import site from '../data/site.json' with { type: 'json' };
 ---
 
-<section id="about" class="section about" aria-labelledby="about-title">
+<section id="about" class="section section-tint about" aria-labelledby="about-title">
+  <div class="head">
+    <span class="section-tag">Our story</span>
+    <h2 class="section-title" id="about-title">The Magic Behind the Crown</h2>
+  </div>
   <div class="frame">
     <Image
       src={photo}
@@ -17,8 +21,6 @@ import site from '../data/site.json' with { type: 'json' };
     />
   </div>
   <div class="text">
-    <span class="section-tag">Our story</span>
-    <h2 class="section-title" id="about-title">The Magic Behind the Crown</h2>
     <p class="section-lead">
       We believe every child deserves a moment of real wonder: the character is right there, the magic feels genuine, and
       the memory stays long after the party ends.
@@ -28,23 +30,37 @@ import site from '../data/site.json' with { type: 'json' };
 </section>
 
 <style>
+  /* The photo on the left; the heading and the story stacked beside it,
+     centered on its height. The pair is centered on the page as a group.
+     On phones: heading, photo, story. */
   .about {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(3rem, 7vw, 5.5rem);
-    align-items: center;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: minmax(0, 28rem) minmax(0, 32rem);
+    gap: 0 clamp(3rem, 7vw, 5.5rem);
+    justify-content: center;
   }
 
-  /* Photo and text each sit in the middle of their half. */
   .frame {
-    justify-self: center;
+    grid-row: 1 / -1;
+    grid-column: 1;
+    align-self: center;
     width: 100%;
-    max-width: 28rem;
+  }
+
+  .head,
+  .text {
+    grid-column: 2;
+    justify-self: start;
+    width: min(100%, 32rem);
+  }
+
+  .head {
+    grid-row: 2;
   }
 
   .text {
-    justify-self: center;
-    max-width: 32rem;
+    grid-row: 3;
   }
 
   .frame img {
@@ -82,13 +98,36 @@ import site from '../data/site.json' with { type: 'json' };
 
   @media (max-width: 960px) {
     .about {
+      grid-template-rows: none;
       grid-template-columns: 1fr;
     }
 
+    .frame,
+    .head,
+    .text {
+      grid-row: auto;
+      grid-column: 1;
+      justify-self: center;
+    }
+
     .frame {
-      width: 100%;
       max-width: 26.25rem;
-      margin: 0 auto;
+      margin: 12px auto 32px;
+    }
+
+    .head,
+    .text {
+      max-width: 26.25rem;
+    }
+
+    .head,
+    .section-lead {
+      text-align: center;
+    }
+
+    .head > *,
+    .section-lead {
+      margin-inline: auto;
     }
   }
 </style>

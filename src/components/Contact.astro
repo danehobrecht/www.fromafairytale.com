@@ -1,28 +1,29 @@
 ---
 import site from '../data/site.json' with { type: 'json' };
 import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
 
 const details = [
   {
     label: 'Service area',
     text: `${site.area} and surrounding areas`,
-    icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z',
+    icon: 'pin',
   },
   {
     label: 'Email',
     href: `mailto:${site.email}`,
     text: site.email,
-    icon: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-.4 4.25-6.54 4.09c-.65.41-1.47.41-2.12 0L4.4 8.25a.85.85 0 1 1 .9-1.44L12 11l6.7-4.19a.85.85 0 1 1 .9 1.44z',
+    icon: 'mail',
   },
   {
     label: 'Availability',
     text: site.availability,
-    icon: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h5v5H7z',
+    icon: 'calendar',
   },
 ];
 ---
 
-<section id="contact" class="section contact" aria-labelledby="contact-title">
+<section id="contact" class="section section-tint contact" aria-labelledby="contact-title">
   <div>
     <div class="section-head">
       <span class="section-tag">Get in touch</span>
@@ -35,9 +36,9 @@ const details = [
       {
         details.map((detail) => (
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d={detail.icon} />
-            </svg>
+            <span class="bubble">
+              <Icon name={detail.icon} />
+            </span>
             <div>
               <strong>{detail.label}</strong>
               {detail.href ? <a href={detail.href}>{detail.text}</a> : detail.text}
@@ -82,14 +83,22 @@ const details = [
     color: var(--plum);
   }
 
-  svg {
+  .bubble {
+    display: grid;
     flex-shrink: 0;
+    place-items: center;
     width: 46px;
     height: 46px;
-    padding: 13px;
-    fill: var(--plum);
     background: linear-gradient(135deg, var(--pink-light), var(--pink));
     border-radius: 50%;
+  }
+
+  .bubble :global(.icon) {
+    --icon-color: var(--plum);
+
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.4;
   }
 
   strong {

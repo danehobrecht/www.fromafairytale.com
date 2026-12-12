@@ -5,10 +5,10 @@
 import site from '../data/site.json' with { type: 'json' };
 
 const links = [
-  { href: '/#services', label: 'Services' },
   { href: '/#about', label: 'About' },
-  { href: '/#packages', label: 'Packages' },
+  { href: '/#services', label: 'Services' },
   { href: '/#gallery', label: 'Gallery' },
+  { href: '/#packages', label: 'Packages' },
 ];
 ---
 
@@ -44,8 +44,10 @@ const links = [
     position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
-    background: var(--white);
+    background: rgb(255 250 253 / 0.8);
     border-bottom: 1px solid rgb(201 137 154 / 0.25);
+    /* Frosted glass: the page shows softly through as it scrolls under. */
+    backdrop-filter: blur(12px);
   }
 
   nav {
@@ -83,6 +85,7 @@ const links = [
     letter-spacing: 0.02em;
     color: var(--plum);
     text-decoration: none;
+    transition: color 0.35s ease;
   }
 
   .book {
@@ -138,12 +141,20 @@ const links = [
     border: 0;
     border-bottom: 1px solid rgb(201 137 154 / 0.25);
     box-shadow: 0 16px 30px rgb(107 69 96 / 0.08);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      display 0.3s allow-discrete;
   }
 
   .menu:popover-open {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    opacity: 1;
+    transform: none;
   }
 
   .menu a:not(.button) {
@@ -159,12 +170,21 @@ const links = [
   }
 
   .links a:not(.button):hover {
-    color: var(--teal-ink);
-    text-decoration: underline;
+    color: var(--rose-ink);
+  }
+
+  /* The menu fades and settles into place rather than snapping open. */
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .menu-button span {
+    .menu-button span,
+    .links a:not(.button),
+    .menu {
       transition: none;
     }
   }

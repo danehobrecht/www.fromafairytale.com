@@ -49,19 +49,36 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
 ## Settled decisions
 
 - Design: the first rebuild ("the professional version"): plum and gold, sentence case, serif package names,
-  arched hero photo. The client tried blends with the original site and chose this version, then asked for:
-  emojis in place of line icons on the services, rose (not teal) small titles, pink-only section backgrounds
-  (no pink-to-blue gradients), serif nav links, smaller hero text centered in its half, the About photo and
-  text centered in their halves, shorter package cards, and gallery photos that lift on hover.
-- The page background and the header are the same color (`--white`), so pulling past the top shows no seam.
+  arched hero photo. The client tried blends with the original site and chose this version, then refined it
+  (December 12, 2026): a baby-pink hero with short, centered serif text and a bolder title (a text stroke,
+  since Great Vibes has one weight), a larger 20:21 arch; sections alternating white and the gallery's blush
+  (`.section-tint`); rose small titles, no teal outside the Royal Ball card; serif nav links with a hairline
+  that draws out from the middle on hover; one line icon set (`Icon.astro`) for services, contact details,
+  and footer social links; white service cards with a plum line that grows from the middle on hover (as on
+  the original site); a plum footer in the same serif; playful fairy-tale form placeholders.
+- Balance rule (client, December 12, 2026): elements that sit side by side form one group, and the group is
+  centered on the page, with equal space left and right of the visible content. No unevenness for its own sake.
+  Hero and About use `auto` or capped columns with `justify-content: center` for this.
+- Section order (December 12, 2026), mirrored in the header and footer links: Hero, About (who we are),
+  Services (what we bring), Gallery (see it), Packages (choose), Contact (book). Pricing sits right before the
+  form. About, Gallery, and Contact are on the blush tint; Services and Packages on white.
+- Hero: behind the photo, `Castle.astro` draws a fairy-tale castle in thin plum lines at low opacity, with the
+  arch as its gate. One system: every tower stands on the ground or rises from behind the arch, has a parapet
+  band and a cone roof 1.2 times as tall as wide, and flies a pennant, all in one wind; the ground line fades
+  at both ends. The photo keeps its full size, level with the text; the spires may rise behind the frosted
+  header and hide on phones. Earlier versions (heart windows, then mismatched turrets) read as unprofessional.
+- Header: frosted glass, 80% white with a 12px backdrop blur, as on the original site.
+- Footer: Instagram and Facebook use the site's line icons; Yelp and Google use their real marks (Simple Icons,
+  CC0) in `src/assets/icons/`, one color. Content sits evenly between the footer's top and bottom.
+- Phones: the services share one card divided by hairlines, About reads heading then photo then story, and
+  the packages are a swipeable row with the next card peeking in.
+- The page background is the header's color (`--white`), so pulling past the top shows no seam.
 - Headings and leads are `width: fit-content`, so selecting one highlights only the words.
 - Section links leave no #anchor in the address (`clearHash` in `Base.astro`, from www.unibarandgrill.com),
   so a refresh stays put instead of jumping back to a section.
-- Services are white cards with a rose-to-gold line on top. Every section after the hero sits on one blush
-  gradient on `main`, taken from the gallery the client praised; sections have no backgrounds of their own.
 - The landing view always fits the window. The arched frame is sized from the height left after the header
-  (desktop) or after the text (phones); on short phones the lede line is hidden. The photo is cut 5:6, a little
-  wider than 4:5, so the arch fills more of its column.
+  (desktop) or after the text (phones); on short phones the lede line is hidden. The photo is cut 20:21, nearly
+  square, so the arch is as large as the height allows.
 - Content stops widening at 75rem; the root size steps up at 1800px and 2300px wide so large displays scale.
 - Tab title is the original "From A Fairy Tale | Character Party Entertainment" (client asked).
 - No fake bold on Great Vibes: it is a single-weight font, and synthesized bold muddies the joins.

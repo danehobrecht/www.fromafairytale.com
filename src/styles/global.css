@@ -89,14 +89,14 @@ a {
   outline-offset: 3px;
 }
 
-/* One blush canvas under every section after the hero, taken from the
-   gallery: sections have no backgrounds of their own, so nothing bands. */
-main {
-  background: linear-gradient(170deg, #fdf3f7 0%, #fbeaf2 45%, #fdf1f6 100%);
-}
-
 .section {
   padding: var(--space-section) var(--gutter);
+}
+
+/* Every other section sits on the gallery's soft blush, so the page reads
+   as distinct sections: About, Gallery, and Contact. */
+.section-tint {
+  background: linear-gradient(160deg, var(--pink-light) 0%, #fbeef4 100%);
 }
 
 .section-head {
