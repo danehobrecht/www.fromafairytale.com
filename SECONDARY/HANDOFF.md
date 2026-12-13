@@ -117,6 +117,7 @@ Search Console: domain property on the developer's Google account, verified by T
 - Locked down December 13, 2026: SPF `v=spf1 include:icloud.com -all`, and one DMARC record at `_dmarc`:
   `v=DMARC1; p=reject; adkim=s; aspf=s; rua=mailto:923a6faf9f684bbe8c6dd21afbb9ee2d@dmarc-reports.cloudflare.net`.
   Reports go to Cloudflare's DMARC Management (Email, DMARC Management in the dashboard).
+  Tested the same day: mail from `hello@` to Gmail shows SPF, DKIM, and DMARC all PASS.
 - Turning on DMARC Management adds its own `p=none` DMARC record. A domain must have exactly one DMARC
   record (two count as none), so that one was deleted. Check after any change in that screen.
 - Any new service that sends mail as `@fromafairytale.com` (a newsletter, a booking tool) must be set up with
