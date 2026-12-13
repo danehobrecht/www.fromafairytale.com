@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json' with { type: 'json' };
+import { tel } from '../lib/phone.js';
 import ContactForm from './ContactForm.astro';
 import Icon from './Icon.astro';
 
@@ -8,6 +9,12 @@ const details = [
     label: 'Service area',
     text: `${site.area} and surrounding areas`,
     icon: 'pin',
+  },
+  {
+    label: 'Phone',
+    href: `tel:${tel(site.phone)}`,
+    text: site.phone,
+    icon: 'phone',
   },
   {
     label: 'Email',
@@ -23,7 +30,7 @@ const details = [
 ];
 ---
 
-<section id="contact" class="section section-tint contact" aria-labelledby="contact-title">
+<section id="bookings" class="section section-tint contact" aria-labelledby="contact-title">
   <div>
     <div class="section-head">
       <span class="section-tag">Get in touch</span>

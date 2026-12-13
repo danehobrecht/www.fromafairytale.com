@@ -24,13 +24,16 @@ const options = [...site.packages.map((pkg) => `${pkg.name} ($${pkg.price})`), '
       <label>Event date<input id="event-date" type="date" name="eventDate"></label>
     </div>
     <div class="row">
-      <label
-        >Package
-        <select id="package" name="package">
-          <option value="">Select a package</option>
-          {options.map((option) => <option>{option}</option>)}
-        </select>
-      </label>
+      <div class="field">
+        <label
+          >Package
+          <select id="package" name="package">
+            <option value="">Select a package</option>
+            {options.map((option) => <option>{option}</option>)}
+          </select>
+        </label>
+        <a class="see" href="#packages">See packages</a>
+      </div>
       <label>Event city<input type="text" name="eventCity" autocomplete="address-level2" placeholder="Arendelle"></label>
     </div>
     <label
@@ -109,6 +112,20 @@ const options = [...site.packages.map((pkg) => `${pkg.name} ($${pkg.price})`), '
   }
 
   label span {
+    color: var(--rose-ink);
+  }
+
+  /* A link back to the packages, on the Package label's line. */
+  .field {
+    position: relative;
+  }
+
+  .see {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
     color: var(--rose-ink);
   }
 

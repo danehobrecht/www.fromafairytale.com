@@ -6,6 +6,7 @@ import { graph } from '../src/lib/structured-data.js';
 const site = JSON.parse(readFileSync(new URL('../src/data/site.json', import.meta.url)));
 const images = { photo: 'https://example.com/photo.webp', logo: 'https://example.com/logo.png' };
 const [website, business] = graph(site, images)['@graph'];
+const INTERNATIONAL = /^\+1\d{10}$/u;
 
 test('every package is offered at its listed price', () => {
   const offers = business.hasOfferCatalog.itemListElement;
@@ -20,6 +21,10 @@ test('the business links to every social profile', () => {
     business.sameAs,
     site.social.map((s) => s.url),
   );
+});
+
+test('the business gives its phone number in international form', () => {
+  assert.match(business.telephone, INTERNATIONAL);
 });
 
 test('the website and the business point at each other by @id', () => {

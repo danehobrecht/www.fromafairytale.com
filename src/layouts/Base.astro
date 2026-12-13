@@ -70,7 +70,9 @@ const jsonLd = JSON.stringify(
     <Footer />
     <script is:inline>
       // Section links scroll the page but leave no #anchor in the address,
-      // so a refresh stays put instead of jumping back to a section.
+      // and the browser does not restore the scroll position, so a refresh
+      // starts at the top of the page.
+      history.scrollRestoration = 'manual';
       const clearHash = () => location.hash && history.replaceState(null, '', location.pathname + location.search);
       addEventListener('hashchange', clearHash);
       addEventListener('load', clearHash);

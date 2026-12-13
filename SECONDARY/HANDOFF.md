@@ -12,7 +12,8 @@ Every business fact (name, email, prices, packages, services, social links, form
 `src/data/site.json`. The page, the footer, the form's package list, and the structured data all read it.
 Change a price there and every place updates.
 
-Not yet known, so left out: phone number (deliberately unpublished), opening hours, how long the business has run.
+Phone: (657) 373-2479, a Google Voice number (client, December 13, 2026), shown in Contact and given to
+search engines as `telephone`. Not yet known, so left out: opening hours, how long the business has run.
 
 Location is Laguna Beach (client confirmed). The Google Business Profile link is its knowledge graph search URL
 (`kgmid=/g/11zdhm5pbc`); swap in `https://maps.google.com/?cid=<cid>` once the `cid` is known.
@@ -62,6 +63,8 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
 - Section order (December 12, 2026), mirrored in the header and footer links: Hero, About (who we are),
   Services (what we bring), Gallery (see it), Packages (choose), Contact (book). Pricing sits right before the
   form. About, Gallery, and Contact are on the blush tint; Services and Packages on white.
+  Anchors match the links: `#about`, `#services`, `#gallery`, `#packages`, `#bookings` (the Contact
+  section; the footer link reads "Bookings", and the Google Business Profile's Book link points here).
 - Castle: a line-drawn castle behind the hero photo was tried and dropped for now (December 12, 2026). It is in
   commit `d9cb589` (`src/components/Castle.astro` and the `.scene` wrapper in `Hero.astro`) if wanted again.
 - Header: frosted glass, 80% white with a 12px backdrop blur, as on the original site.
@@ -72,7 +75,8 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
 - The page background is the header's color (`--white`), so pulling past the top shows no seam.
 - Headings and leads are `width: fit-content`, so selecting one highlights only the words.
 - Section links leave no #anchor in the address (`clearHash` in `Base.astro`, from www.unibarandgrill.com),
-  so a refresh stays put instead of jumping back to a section.
+  and scroll restoration is off (`history.scrollRestoration = 'manual'`), so a refresh starts at the top
+  (client, December 13, 2026).
 - The landing view always fits the window. The arched frame is sized from the height left after the header
   (desktop) or after the text (phones); on short phones the lede line is hidden. The photo is cut 20:21, nearly
   square, so the arch is as large as the height allows.

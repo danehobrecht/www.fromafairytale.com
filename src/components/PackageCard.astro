@@ -14,7 +14,7 @@ const { pkg } = Astro.props;
     {pkg.features.map((feature) => <li>{feature}</li>)}
   </ul>
   <p class="addon">{pkg.addon && <>{pkg.addon.label} <b>+${pkg.addon.price}</b></>}</p>
-  <a class="cta" href="#contact" data-package={pkg.name}>{pkg.cta}</a>
+  <a class="cta" href="#bookings" data-package={pkg.name}>{pkg.cta}</a>
 </article>
 
 <style>

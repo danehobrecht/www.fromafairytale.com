@@ -1,6 +1,8 @@
 // The JSON-LD graph for search engines, built from the facts file so the page
 // and the structured data never disagree.
 
+import { tel } from './phone.js';
+
 function offer(pkg) {
   return {
     '@type': 'Offer',
@@ -33,6 +35,7 @@ export function graph(site, images) {
         slogan: site.slogan,
         image: images.photo,
         logo: images.logo,
+        telephone: tel(site.phone),
         email: site.email,
         priceRange: '$$',
         areaServed: { '@type': 'AdministrativeArea', name: site.area },
