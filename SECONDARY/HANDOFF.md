@@ -44,8 +44,7 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
   html-validate clean).
 - The hero fits the window, measured in WebKit and Chromium at 16 sizes from 320 by 600 to 2560 by 1340.
 - Keyboard walk: 37 stops on desktop, 33 on phone, every one with a visible ring.
-- Live site is still the old single `index.html` on GitHub Pages until the nameservers move (see Moving to
-  Cloudflare).
+- Live site is on Cloudflare Pages (see Moving to Cloudflare).
 
 ## Settled decisions
 
@@ -101,14 +100,20 @@ State on December 12, 2026. Done, in the account that also holds www.unibarandgr
   frozen branch `github-pages` (the last static commit, `de73d08`).
 - The registry has no DS record, so changing nameservers cannot break DNSSEC.
 
-Left to do, in order:
+Switched December 12, 2026, about 15:30: the owner changed the nameservers at Squarespace, the zone went
+Active, and both custom domains verified (`www` took about 30 minutes; it was first attached while the zone
+was pending). `www` serves the Astro site from Cloudflare; the bare domain 301s to it. Pages custom domains
+added through the API do not create their DNS record (the dashboard does), so the proxied CNAMEs were made by
+hand. DNSSEC is on in Cloudflare (key tag 2371, algorithm 13, digest type 2).
 
-1. At Squarespace (the registrar, which took over Google Domains): replace the four `googledomains.com`
-   nameservers with `hunts.ns.cloudflare.com` and `pola.ns.cloudflare.com`. Only the owner can do this.
-2. Wait for the zone to show Active (minutes to a few hours). Check: `dig +short NS fromafairytale.com` and
-   `curl -sI https://www.fromafairytale.com` (server `cloudflare`, not `GitHub.com`).
-3. Then: turn off GitHub Pages and delete the `github-pages` branch; turn on DNSSEC in Cloudflare and add its DS
-   record at Squarespace; add the domain to Search Console and request indexing.
+Left to do:
+
+1. At Squarespace, DNSSEC: add the DS record
+   `fromafairytale.com. 3600 IN DS 2371 13 2 743AB017B7339206A01171DF2B74D51F424161212E8466FAB7BD7FA459F5F042`.
+2. After about 22:00 the same day (when public resolvers' cached Google nameservers expire; Google DNS held
+   them for about six hours): turn off GitHub Pages and delete the `github-pages` branch. Until then some
+   visitors still reach the old site on GitHub Pages, so it must stay up.
+3. Search Console: add the domain property, verify with the TXT record it gives, request indexing.
 
 ## Email
 
