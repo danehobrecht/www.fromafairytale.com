@@ -108,16 +108,21 @@ hand. DNSSEC is on in Cloudflare (key tag 2371, algorithm 13, digest type 2).
 Finished the same evening: the owner added the DS record at Squarespace (Google DNS validates, `ad` flag),
 GitHub Pages was turned off, and the temporary `github-pages` branch was deleted.
 
-Search Console: domain property added by the owner, verified by TXT `google-site-verification=...` in the
-zone (keep it). Then the home page indexing request and `sitemap.xml` submitted from there.
+Search Console: domain property on the developer's Google account, verified by TXT
+`google-site-verification=6R4u...` in the zone (keep it). Then the home page indexing request and `sitemap.xml` submitted from there.
 
 ## Email
 
-- Moving hosting does not touch email. Mail is iCloud+ Custom Email Domain, set by the records in step 1.
-- The one risk is step 5: if those records are missing when the nameservers change, `hello@` stops working.
+- Mail is iCloud+ Custom Email Domain: MX, `apple-domain` TXT, and the `sig1._domainkey` DKIM CNAME, all DNS only.
+- Locked down December 13, 2026: SPF `v=spf1 include:icloud.com -all`, and one DMARC record at `_dmarc`:
+  `v=DMARC1; p=reject; adkim=s; aspf=s; rua=mailto:923a6faf9f684bbe8c6dd21afbb9ee2d@dmarc-reports.cloudflare.net`.
+  Reports go to Cloudflare's DMARC Management (Email, DMARC Management in the dashboard).
+- Turning on DMARC Management adds its own `p=none` DMARC record. A domain must have exactly one DMARC
+  record (two count as none), so that one was deleted. Check after any change in that screen.
+- Any new service that sends mail as `@fromafairytale.com` (a newsletter, a booking tool) must be set up with
+  its "authenticate your domain" steps first: its DKIM records, and its SPF include merged into the one SPF
+  record. Otherwise receivers reject its mail.
 - The contact form is unaffected: the visitor's browser posts to Web3Forms, which emails `hello@`.
-- Recommended once DKIM shows as verified in iCloud: add TXT `_dmarc` `v=DMARC1; p=reject; adkim=s; aspf=s`,
-  and change SPF's `~all` to `-all`, so nobody can send mail as the domain.
 
 ## Gotchas
 
