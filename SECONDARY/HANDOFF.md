@@ -108,7 +108,8 @@ hand. DNSSEC is on in Cloudflare (key tag 2371, algorithm 13, digest type 2).
 Finished the same evening: the owner added the DS record at Squarespace (Google DNS validates, `ad` flag),
 GitHub Pages was turned off, and the temporary `github-pages` branch was deleted.
 
-Left to do: Search Console. Add the domain property, verify with the TXT record it gives, request indexing.
+Search Console: domain property added by the owner, verified by TXT `google-site-verification=...` in the
+zone (keep it). Then the home page indexing request and `sitemap.xml` submitted from there.
 
 ## Email
 
