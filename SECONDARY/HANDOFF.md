@@ -96,8 +96,7 @@ State on December 12, 2026. Done, in the account that also holds www.unibarandgr
   `fromafairytale.com` attached.
 - Redirect rule (Single Redirect): host `fromafairytale.com` to `https://www.fromafairytale.com` plus the path,
   301, query kept. `www` is canonical (`url` in `site.json`).
-- `main` now holds the Astro site. So the old site keeps serving until the switch, GitHub Pages was pointed at a
-  frozen branch `github-pages` (the last static commit, `de73d08`).
+- During the switch, GitHub Pages served a frozen branch of the old site so no visitor hit a dead page.
 - The registry has no DS record, so changing nameservers cannot break DNSSEC.
 
 Switched December 12, 2026, about 15:30: the owner changed the nameservers at Squarespace, the zone went
@@ -106,14 +105,10 @@ was pending). `www` serves the Astro site from Cloudflare; the bare domain 301s 
 added through the API do not create their DNS record (the dashboard does), so the proxied CNAMEs were made by
 hand. DNSSEC is on in Cloudflare (key tag 2371, algorithm 13, digest type 2).
 
-Left to do:
+Finished the same evening: the owner added the DS record at Squarespace (Google DNS validates, `ad` flag),
+GitHub Pages was turned off, and the temporary `github-pages` branch was deleted.
 
-1. At Squarespace, DNSSEC: add the DS record
-   `fromafairytale.com. 3600 IN DS 2371 13 2 743AB017B7339206A01171DF2B74D51F424161212E8466FAB7BD7FA459F5F042`.
-2. After about 22:00 the same day (when public resolvers' cached Google nameservers expire; Google DNS held
-   them for about six hours): turn off GitHub Pages and delete the `github-pages` branch. Until then some
-   visitors still reach the old site on GitHub Pages, so it must stay up.
-3. Search Console: add the domain property, verify with the TXT record it gives, request indexing.
+Left to do: Search Console. Add the domain property, verify with the TXT record it gives, request indexing.
 
 ## Email
 
