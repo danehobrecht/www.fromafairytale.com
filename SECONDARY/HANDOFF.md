@@ -62,7 +62,10 @@ Location is Laguna Beach (client confirmed). The Google Business Profile link is
   Hero and About use `auto` or capped columns with `justify-content: center` for this.
 - Section order (December 12, 2026), mirrored in the header and footer links: Hero, About (who we are),
   Services (what we bring), Gallery (see it), Packages (choose), Contact (book). Pricing sits right before the
-  form. About, Gallery, and Contact are on the blush tint; Services and Packages on white.
+  form. Sections alternate starting from the pink hero (client, December 13,
+  2026): About, Gallery, and Contact on white; Services and Packages on the blush tint. Two pinks side by side
+  read as a smudge, not a break. The form panel is pink on the white Contact; the Storybook card is a deeper
+  pink (`#f7c6d8` to `#fad8e5`) so it stands off the blush.
   Anchors match the links: `#about`, `#services`, `#gallery`, `#packages`, `#bookings` (the Contact
   section; the footer link reads "Bookings", and the Google Business Profile's Book link points here).
 - Castle: a line-drawn castle behind the hero photo was tried and dropped for now (December 12, 2026). It is in
